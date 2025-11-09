@@ -1,0 +1,42 @@
+<!-- product-list.component.html -->
+<div class="product-list-container">
+  <div class="header">
+    <h1 class="title">Catálogo de Productos</h1>
+    <p class="subtitle">Componentes Button reutilizables en Angular</p>
+  </div>
+
+  <div class="product-grid">
+    @for (product of products; track product.id) {
+    <div class="card">
+      <div class="card-image">
+        <img [src]="product.imageUrl" [alt]="product.title" />
+        @if (product.badge) {
+        <span class="card-badge">{{ product.badge }}</span>
+        }
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">{{ product.title }}</h3>
+        <p class="card-description">{{ product.description }}</p>
+        <p class="card-price">{{ product.price }}</p>
+      </div>
+      <div class="card-footer">
+        <!-- ✅ USO 1: Botón Comprar (variant: primary) -->
+        <app-button
+          [label]="'Comprar'"
+          [variant]="'primary'"
+          [icon]="'🛒'"
+          (clicked)="handleBuy(product.title)"
+        ></app-button>
+
+        <!-- ✅ USO 2: Botón Detalles (variant: secondary) -->
+        <app-button
+          [label]="'Detalles'"
+          [variant]="'secondary'"
+          [icon]="'👁️'"
+          (clicked)="handleViewDetails(product.title)"
+        ></app-button>
+      </div>
+    </div>
+    }
+  </div>
+</div>
